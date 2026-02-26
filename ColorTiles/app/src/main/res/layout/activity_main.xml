@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity"
     android:orientation="vertical"
+    app:flow_horizontalGap="5dp"
     >
 
     <LinearLayout

@@ -1,6 +1,8 @@
 package com.example.colortiles
 
 import ColorGridGame
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -39,7 +41,30 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        gridGame.setOnVictory = { showDialog() }
+        gridGame.setOnVictory = {
+            showDialog()
+            gridGame.goToNextLevel(tiles)
+        }
+
+        setLevelsCallback()
+    }
+
+    private fun setLevelsCallback(){
+        gridGame.setLevelCallback(2, fun(){
+            val arr: MutableMap<Int, Int> = mutableMapOf()
+
+            for(i in 0..5)
+                for(j in 0..3)
+                    arr.set(j , (tiles[j].background as ColorDrawable).color)
+
+            if(arr[0] == Color.RED *5) gridGame.goToNextLevel(tiles)
+            else if(arr[1] == Color.YELLOW*5) gridGame.goToNextLevel(tiles)
+            else if(arr[2] == Color.GREEN*5) gridGame.goToNextLevel(tiles)
+        })
+
+        gridGame.setLevelCallback(3, fun(){
+
+        })
     }
 
     private fun showDialog(){
