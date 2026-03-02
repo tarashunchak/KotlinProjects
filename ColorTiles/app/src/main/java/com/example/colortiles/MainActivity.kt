@@ -2,7 +2,6 @@ package com.example.colortiles
 
 import ColorGridGame
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -14,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat
 class MainActivity : AppCompatActivity() {
     private var gridGame: ColorGridGame =  ColorGridGame()
     private lateinit var tiles: List<TextView>
+    private lateinit var tvLevel: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +33,11 @@ class MainActivity : AppCompatActivity() {
             R.id.btnR5C1, R.id.btnR5C2,R.id.btnR5C3,
         ).map{ findViewById<TextView>(it) }
 
+        this.tvLevel = findViewById<TextView>(R.id.tvLevel)
+
+        setLevelsCallback()
+        gridGame.setCols(3)
+        gridGame.setRows(5)
         gridGame.startGame(tiles)
 
         tiles.forEach {
@@ -43,27 +48,34 @@ class MainActivity : AppCompatActivity() {
 
         gridGame.setOnVictory = {
             showDialog()
-            gridGame.goToNextLevel(tiles)
+            //gridGame.goToNextLevel(tiles)
         }
 
-        setLevelsCallback()
     }
 
     private fun setLevelsCallback(){
+        gridGame.setOnNextLevel = {
+            tvLevel.setText("Level ${gridGame.getCurrentLevel()}")
+        }
+
         gridGame.setLevelCallback(2, fun(){
-            val arr: MutableMap<Int, Int> = mutableMapOf()
+            if(!gridGame.checkColsCondition(tiles,gridGame::isColSameColored))
+                return
 
-            for(i in 0..5)
-                for(j in 0..3)
-                    arr.set(j , (tiles[j].background as ColorDrawable).color)
-
-            if(arr[0] == Color.RED *5) gridGame.goToNextLevel(tiles)
-            else if(arr[1] == Color.YELLOW*5) gridGame.goToNextLevel(tiles)
-            else if(arr[2] == Color.GREEN*5) gridGame.goToNextLevel(tiles)
+            gridGame.goToNextLevel(tiles)
         })
 
         gridGame.setLevelCallback(3, fun(){
+            if(!gridGame.checkRowsCondition(tiles, fun(tls: List<TextView>, rowIdx: Int):Boolean{
+                for(i in 1..gridGame.getRows())
+                    if(gridGame.rowColorCount(tiles, i, Color.RED) != 1)
+                        return false
 
+                return true
+            }))
+                return
+
+            gridGame.goToNextLevel(tiles)
         })
     }
 

@@ -8,7 +8,13 @@
     tools:context=".MainActivity"
     android:orientation="vertical"
     app:flow_horizontalGap="5dp"
+    android:background="@color/black"
     >
+    <TextView
+        style="@style/headerView"
+        android:text="Level 1"
+        android:id="@+id/tvLevel"
+        />
 
     <LinearLayout
         style="@style/gridRow"

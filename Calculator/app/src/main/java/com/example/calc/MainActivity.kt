@@ -9,9 +9,8 @@ import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
     private var _num1:String = ""
-    private var _action:Char = ' '
-
-    private val _calculator: Calculator = Calculator()
+    private var _action:String = ""
+    private var _freeToClear = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,7 +28,7 @@ class MainActivity : AppCompatActivity() {
         val clearAll = {
             tvDisplay.text = ""
             _num1 = ""
-            _action = ' '
+            _action = ""
         }
 
         val digitalButtons = listOf(
@@ -41,8 +40,12 @@ class MainActivity : AppCompatActivity() {
 
         for(button  in digitalButtons){
             button.setOnClickListener {
+                if(_freeToClear) {
+                    clearAll()
+                }
                 val number = tvDisplay.text.toString()
                 tvDisplay.text = number + button.text
+                _freeToClear = false
             }
         }
 
@@ -55,13 +58,13 @@ class MainActivity : AppCompatActivity() {
 
         for(button in actionButtons){
             button.setOnClickListener {
-                if(_num1.isEmpty() && _action == ' ') {
+                if(_num1.isEmpty() && _action == "") {
                     val number = tvDisplay.text.toString()
-                    val action = button.text.toString()
-                    _num1 = number
-                    _action = action.toCharArray()[0]
-                    val someChar = _action
-                    tvDisplay.text = number + action
+                    _action = button.text.toString()
+                    if(_action != "") {
+                        _num1 = number
+                        tvDisplay.text = number + _action
+                    }
                 }
             }
 
@@ -73,21 +76,18 @@ class MainActivity : AppCompatActivity() {
 
         btnEqual.setOnClickListener {
             val text = tvDisplay.text.toString()
-            val num1 = _num1.toInt()
-            val num2:Int = text.substring(_num1.length-1, text.length).toInt()
-            val someInt = num2
+            val num1: Float = _num1.toFloat()
+            val num2: Float = text.substring(_num1.length+1).toFloat()
 
             tvDisplay.text =  when(_action){
-                '*'  -> num1 * num2
-                '+'  -> num1 + num2
-                '-'  -> num1 - num2
-                '/'  -> num1 / num2
+                "*"  -> num1 * num2
+                "+"  -> num1 + num2
+                "-"  -> num1 - num2
+                "/"  -> num1 / num2
                 else -> 0
             }.toString()
-        }
 
-        btnEqual.setOnClickListener {
-            _onEqual()
+            _freeToClear = true
         }
 
         btnClear.setOnClickListener  {
@@ -95,22 +95,4 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun _onDigitClick(){
-        /*val number = tvDisplay.text.toString()
-        tvDisplay.text = number + button.text*/
-    }
-
-    private fun _onActionClick(){
-
-    }
-
-    private fun _onEqual(){
-
-    }
-
-    private fun _onClear(){
-        //tvDisplay.text = ""
-        _num1 = ""
-        _action = ' '
-    }
 }
