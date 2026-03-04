@@ -58,6 +58,12 @@ class MainActivity : AppCompatActivity() {
             tvLevel.setText("Level ${gridGame.getCurrentLevel()}")
         }
 
+        gridGame.setLevelCallback(1, fun(){
+            if(gridGame.checkColsCondition(tiles,gridGame::isColSameColored)
+                && gridGame.checkColsCondition(tiles,gridGame::isRowSameColored))
+                gridGame.goToNextLevel(tiles)
+        })
+
         gridGame.setLevelCallback(2, fun(){
             if(!gridGame.checkColsCondition(tiles,gridGame::isColSameColored))
                 return
@@ -72,6 +78,15 @@ class MainActivity : AppCompatActivity() {
                         return false
 
                 return true
+            }))
+                return
+
+            gridGame.goToNextLevel(tiles)
+        })
+
+        gridGame.setLevelCallback(4, fun(){
+            if(!gridGame.checkTilesCondition(tiles, fun(tls:List<TextView>, tileRow:Int, tileCol:Int):Boolean{
+               return gridGame.getNeightbourTilesColors(tiles, tileRow, tileCol).contains(Color.RED)
             }))
                 return
 

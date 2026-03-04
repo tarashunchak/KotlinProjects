@@ -5,7 +5,7 @@ open class GameConfig {
     protected var _rows:Int = 0
     protected var _colorCtn : MutableMap<Int, Int> = mutableMapOf()
     protected var _levelCallback: MutableMap<Int, ()->Unit> = mutableMapOf()
-    protected var _currLevel:Int = 2
+    protected var _currLevel:Int = 3
     protected val _colorsList: List<Int> = listOf(
         Color.YELLOW,
         Color.RED,
